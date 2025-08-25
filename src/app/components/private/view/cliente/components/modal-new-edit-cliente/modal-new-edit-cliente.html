@@ -1,0 +1,58 @@
+<h2 mat-dialog-title>{{ titulo }}</h2>
+<mat-dialog-content class="mat-typography">
+  <form [formGroup]="form" class="my-2">
+    <div class="grid">
+      <mat-form-field class="col-12">
+        <mat-label>Nombres</mat-label>
+        <input
+          formControlName="nombres"
+          matInput
+          autocomplete="off"
+          appNoLeadingWhitespace
+          appUppercaseInput
+        />
+        @if(form.get('nombres')?.errors){
+            <mat-error>
+              {{ getErrorMessage(form, "nombres") }}
+            </mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field class="col-12">
+        <mat-label>Teléfono</mat-label>
+        <input
+          formControlName="telefono"
+          matInput
+          autocomplete="off"
+          appNoLeadingWhitespace
+          appUppercaseInput
+        />
+        @if(form.get('telefono')?.errors){
+            <mat-error>
+              {{ getErrorMessage(form, "telefono") }}
+            </mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field class="col-12">
+        <mat-label>Email</mat-label>
+        <input
+          formControlName="email"
+          matInput
+          autocomplete="off"
+          appNoLeadingWhitespace
+          appUppercaseInput
+        />
+        @if(form.get('email')?.errors){
+            <mat-error>
+              {{ getErrorMessage(form, "email") }}
+            </mat-error>
+        }
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button matButton="filled" [disabled]="form.invalid" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>

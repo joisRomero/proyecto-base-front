@@ -1,0 +1,87 @@
+<mat-sidenav-container class="layout-container">
+  <!-- Menú lateral -->
+  <mat-sidenav #drawer class="sidenav" fixedInViewport [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+    [mode]="(isHandset$ | async) ? 'over' : 'side'" [opened]="(isHandset$ | async) === false">
+    <mat-toolbar color="primary" class="sidenav-header">
+      <span>MiApp</span>
+    </mat-toolbar>
+    <mat-nav-list>
+      @for (menu of menus; track $index) {
+
+      @if (menu != null && menu?.subMenus != null && menu.subMenus?.length! > 0)
+      {
+      <!-- ITEM CON SUBMENÚ -->
+      <mat-list-item (click)="toggleSubMenu(menu)">
+        <mat-icon matListItemIcon style="margin: 0 0 0 4px;" class="menu-item-chevron"
+          [ngClass]="{'rotated': showSubmenu}">arrow_drop_down</mat-icon>
+        <mat-icon matListItemIcon style="margin-left: 0;">{{ menu.icono }}</mat-icon>
+        <div matListItemTitle class="expanded-list-item">{{ menu.nombre }}</div>
+      </mat-list-item>
+
+      <div class="submenu-container" [ngClass]="{'expanded-submenu': expandedMenu === menu.nombre}">
+        @for (sub of menu.subMenus; track $index) {
+        <a mat-list-item [routerLink]="sub.url" routerLinkActive="active-item" class="submenu-item">
+          <mat-icon matListItemIcon>{{ sub.icono }}</mat-icon>
+          <div>{{ sub.nombre }}</div>
+        </a>
+        }
+      </div>
+      }
+      @else {
+      <!-- ITEM SIMPLE -->
+      <a mat-list-item [routerLink]="menu.url" routerLinkActive="active-item">
+        <mat-icon style="margin-left: 28px" matListItemIcon>{{ menu.icono }}</mat-icon>
+        <div matListItemTitle>{{ menu.nombre }}</div>
+      </a>
+      }
+      }
+
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <!-- Contenido principal -->
+  <mat-sidenav-content>
+    <!-- Topbar -->
+    <mat-toolbar class="toolbar">
+      <button mat-icon-button (click)="drawer.toggle()" class="menu-button">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="title">Mi Sistema</span>
+      <span class="spacer"></span>
+
+      <button mat-icon-button class="notifications-icon">
+        <mat-icon>notifications</mat-icon>
+      </button>
+
+      <button mat-icon-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu" class="user-profile-menu">
+        <div class="menu-header">
+          <div class="profile-info">
+            <div class="user-name">¡Hola, {{ usuario?.nombre }}!</div>
+          </div>
+          <div>{{ usuario?.email }}</div>
+          <div>{{ usuario?.rol }}</div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="menu-options">
+          <button mat-button class="w-full" (click)="cerrarSesion()">
+            <mat-icon>exit_to_app</mat-icon>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+      </mat-menu>
+
+    </mat-toolbar>
+
+    <!-- Contenido -->
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
